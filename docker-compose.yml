@@ -4,7 +4,7 @@
 # or for Windows Docker - https://docs.vocard.xyz/latest/bot/setup/docker-windows/
 
 # ------------------------------------------ THANK YOU FOR READING! ------------------------------------------ #
-name: Ayaya
+name: ayaya
 services:
     lavalink:
         container_name: lavalink
@@ -22,7 +22,7 @@ services:
         volumes:
             - ./lavalink/application.yml:/opt/Lavalink/application.yml
         networks:
-            - Ayaya
+            - ayaya-net
         expose:
             - "2333"
         healthcheck:
@@ -38,7 +38,7 @@ services:
         environment:
             - SPOTIFY_TOKENER_ADDR=0.0.0.0:49152
         networks:
-            - Ayaya
+            - ayaya-net
         ports:
             - 49152:49152
         healthcheck:
@@ -60,7 +60,7 @@ services:
        expose:
            - "27017"
        networks:
-           - Ayaya
+           - ayaya-net
        command: ["mongod", "--oplogSize=1024", "--wiredTigerCacheSizeGB=1", "--auth", "--noscripting"]
        healthcheck:
             test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
@@ -82,10 +82,10 @@ services:
     #     ports:
     #         - 8000:8000
     #     networks:
-    #         - Ayaya
+    #         - ayaya-net
 
-    Ayaya:
-        container_name: Ayaya
+    ayaya-1:
+        container_name: ayaya-1
         restart: unless-stopped
         # Build from local source code instead of pulling remote image
         build:
@@ -94,15 +94,15 @@ services:
         volumes:
             - ./settings.json:/app/settings.json
         networks:
-            - Ayaya
+            - ayaya-net
         depends_on:
             lavalink:
                 condition: service_healthy
             ayaya-db:
                 condition: service_healthy
 
-    Ayaya-2:
-        container_name: Ayaya-2
+    ayaya-2:
+        container_name: ayaya-2
         restart: unless-stopped
         # Build from local source code instead of pulling remote image
         build:
@@ -111,7 +111,7 @@ services:
         volumes:
             - ./settings-2.json:/app/settings.json
         networks:
-            - Ayaya
+            - ayaya-net
         depends_on:
             lavalink:
                 condition: service_healthy
@@ -119,5 +119,5 @@ services:
                 condition: service_healthy
 
 networks:
-    Ayaya:
-        name: Ayaya
+    ayaya-net:
+        name: ayaya-net

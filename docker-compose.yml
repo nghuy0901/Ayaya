@@ -87,10 +87,10 @@ services:
     Ayaya:
         container_name: Ayaya
         restart: unless-stopped
-        # If you want to build the image from the Dockerfile, uncomment the "build" lines and comment the "image" line.
-        image: ghcr.io/chocomeow/ayaya:latest
-        # build:
-        #     dockerfile: ./Dockerfile
+        # Build from local source code instead of pulling remote image
+        build:
+            context: .
+            dockerfile: ./Dockerfile
         volumes:
             - ./settings.json:/app/settings.json
         networks:
@@ -104,7 +104,10 @@ services:
     Ayaya-2:
         container_name: Ayaya-2
         restart: unless-stopped
-        image: ghcr.io/chocomeow/ayaya:latest
+        # Build from local source code instead of pulling remote image
+        build:
+            context: .
+            dockerfile: ./Dockerfile
         volumes:
             - ./settings-2.json:/app/settings.json
         networks:

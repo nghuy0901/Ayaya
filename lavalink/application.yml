@@ -13,11 +13,10 @@ plugins:
     # Clients are queried in the order they are given (so the first client is queried first and so on...)
     clients:
       - MUSIC
-      - ANDROID_VR
-      - ANDROID_MUSIC
+      - IOS
+      - ANDROID
       - WEB
       - WEBEMBEDDED
-      - TVHTML5EMBEDDED
     # The below section of the config allows setting specific options for each client, such as the requests they will handle.
     # If an option, or client, is unspecified, then the default option value/client values will be used instead.
     # If a client is configured, but is not registered above, the options for that client will be ignored.
@@ -28,8 +27,8 @@ plugins:
     clientOptions:
       WEB:
         # Example: Disabling a client's playback capabilities.
-        playback: false
-        videoLoading: false # Disables loading of videos for this client. A client may still be used for playback even if this is set to 'false'.
+        playback: true
+        videoLoading: true # Disables loading of videos for this client. A client may still be used for playback even if this is set to 'false'.
       WEBEMBEDDED:
         # Example: Configuring a client to exclusively be used for video loading and playback.
         playlistLoading: false # Disables loading of playlists and mixes.
@@ -56,15 +55,15 @@ plugins:
       yandexmusic: false # Enable Yandex Music lyrics source
       vkmusic: false # Enable Vk Music lyrics source
     spotify:
-      clientId: ""
-      clientSecret: ""
+      clientId: "c80a228745814ff9865c9e1f00e284ff"
+      clientSecret: "5c6c24fdb01f45a8ac1c041854924c84"
       # spDc: "your sp dc cookie" # the sp dc cookie used for accessing the spotify lyrics api
       countryCode: "US" # the country code you want to use for filtering the artists top tracks. See https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2
       playlistLoadLimit: 6 # The number of pages at 100 tracks each
       albumLoadLimit: 6 # The number of pages at 50 tracks each
       resolveArtistsInSearch: true # Whether to resolve artists in track search results (can be slow)
       localFiles: false # Enable local files support with Spotify playlists. Please note `uri` & `isrc` will be `null` & `identifier` will be `"local"`
-      preferAnonymousToken: true # Whether to use the anonymous token for resolving tracks, artists and albums. Spotify generated playlists are always resolved with the anonymous tokens since they do not work otherwise. This requires the customTokenEndpoint to be set.
+      preferAnonymousToken: false # Whether to use the anonymous token for resolving tracks, artists and albums. Spotify generated playlists are always resolved with the anonymous tokens since they do not work otherwise. This requires the customTokenEndpoint to be set.
       customTokenEndpoint: "http://spotify-tokener:49152/api/token" # Optional custom endpoint for getting the anonymous token. If not set, spotify's default endpoint will be used which might not work. The response must match spotify's anonymous token response format.
     applemusic:
       countryCode: "US" # the country code you want to use for filtering the artists top tracks and language. See https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2
@@ -102,8 +101,8 @@ plugins:
       recommendationsLoadLimit: 10 # Number of tracks
 lavalink:
   plugins:
-    - dependency: "dev.lavalink.youtube:youtube-plugin:1.13.5" # Please check the latest version at https://github.com/lavalink-devs/youtube-source/releases
-      snapshot: false
+    - dependency: "dev.lavalink.youtube:youtube-plugin:34ee4c5f6b4608c19880ff62f80540c0048f537e" # Includes the current IOS/ANDROID playback fixes.
+      snapshot: true
     - dependency: "com.github.topi314.lavasrc:lavasrc-plugin:4.7.3" # Please check the latest version at https://github.com/topi314/LavaSrc/releases
       snapshot: false
 #    - dependency: "com.github.example:example-plugin:1.0.0" # required, the coordinates of your plugin

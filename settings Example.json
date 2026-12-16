@@ -1,7 +1,7 @@
 {
-    "token": "MTAyNjcwOTM5NjcxNTIyMTAzNA.G5wZ7M.Ig7-TL8NySpOQaU2nXC0xYsoNbAOdQUOHBLbM8",
-    "client_id": "1026709396715221034",
-    "genius_token": "j7Fla4T1lQe8rPhCXFh9IbDkkA0TIkR-sQIn_h4tImP_LqPLL7bZOK9-IzhMq6Le",
+    "token": "YOUR_BOT_TOKEN",
+    "client_id": "YOUR_BOT_CLIENT_ID",
+    "genius_token": "YOUR_GENIUS_TOKEN",
     "mongodb_url": "YOUR_MONGODB_URL",
     "mongodb_name": "YOUR_MONGODB_DB_NAME",
     "nodes": {

@@ -71,7 +71,7 @@ instance/
 
 # Sphinx documentation
 docs/_build/
-
+docs/superpower/
 # PyBuilder
 .pybuilder/
 target/
@@ -178,3 +178,6 @@ cython_debug/
 settings.json
 logs
 settings-2.json
+data/
+lavalink/plugins/
+__pycache__/

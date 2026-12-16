@@ -42,14 +42,21 @@ class Listeners(commands.Cog):
     async def start_nodes(self) -> None:
         """Connect and intiate nodes."""
         for n in func.settings.nodes.values():
-            try:
-                await self.voicelink.create_node(
-                    bot=self.bot,
-                    logger=func.logger,
-                    **n
-                )
-            except Exception as e:
-                func.logger.error(f'Node {n["identifier"]} is not able to connect! - Reason: {e}')
+            retry_delay = 5
+            while True:
+                try:
+                    await self.voicelink.create_node(
+                        bot=self.bot,
+                        logger=func.logger,
+                        **n
+                    )
+                    break
+                except Exception as e:
+                    func.logger.error(f'Node {n["identifier"]} is not able to connect! - Reason: {e}')
+                    func.logger.info(
+                        f'Waiting {retry_delay}s before retrying node [{n["identifier"]}] startup connection.'
+                    )
+                    await asyncio.sleep(retry_delay)
 
     async def restore_last_session_players(self) -> None:
         """Re-establish connections for players from the last session."""

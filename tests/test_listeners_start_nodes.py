@@ -29,7 +29,7 @@ class StartNodesTests(unittest.IsolatedAsyncioTestCase):
         })
         fake_logger = Mock()
 
-        with patch("cogs.listeners.func.settings", fake_settings, create=True), \
+        with patch("cogs.listeners.Config", return_value=fake_settings), \
              patch("cogs.listeners.func.logger", fake_logger, create=True), \
              patch("cogs.listeners.asyncio.sleep", new=AsyncMock()) as sleep_mock:
             await listener.start_nodes()

@@ -181,3 +181,4 @@ settings-2.json
 data/
 lavalink/plugins/
 __pycache__/
+backups/

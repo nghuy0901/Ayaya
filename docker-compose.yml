@@ -39,8 +39,6 @@ services:
             - SPOTIFY_TOKENER_ADDR=0.0.0.0:49152
         networks:
             - ayaya-net
-        ports:
-            - 49152:49152
         healthcheck:
             test: socat -u OPEN:/dev/null TCP:localhost:49152
             interval: 10s
@@ -91,22 +89,46 @@ services:
             retries: 5
             start_period: 30s
 
-    caddy:
-        container_name: ayaya-caddy
-        image: caddy:2-alpine
+    # Cloudflare Tunnel: publishes the dashboard (ayaya.esquelotio.com -> http://ayaya-dashboard:8000)
+    # without opening any port. Server only: `docker compose --profile tunnel up -d`,
+    # with TUNNEL_TOKEN in ./.env next to this file.
+    tunnel:
+        container_name: ayaya-tunnel
+        image: cloudflare/cloudflared:latest
         restart: unless-stopped
-        ports:
-            - 80:80
-            - 443:443
-        volumes:
-            - ./Caddyfile:/etc/caddy/Caddyfile:ro
-            - caddy_data:/data
-            - caddy_config:/config
+        command: tunnel --no-autoupdate run
+        environment:
+            - TUNNEL_TOKEN=${TUNNEL_TOKEN:-}
         networks:
             - ayaya-net
         depends_on:
             ayaya-dashboard:
                 condition: service_healthy
+        profiles:
+            - tunnel
+
+    # Daily MongoDB dump to ./backups, keeping the last 7 days.
+    backup:
+        container_name: ayaya-backup
+        image: mongo:8
+        restart: unless-stopped
+        volumes:
+            - ./backups:/backups
+        networks:
+            - ayaya-net
+        depends_on:
+            ayaya-db:
+                condition: service_healthy
+        entrypoint:
+            - sh
+            - -c
+            - |
+                while true; do
+                  mongodump --quiet --uri mongodb://admin:admin@ayaya-db:27017 --authenticationDatabase admin \
+                    --gzip --archive=/backups/ayaya-$$(date +%F).archive.gz \
+                    && find /backups -name 'ayaya-*.archive.gz' -mtime +7 -delete
+                  sleep 86400
+                done
 
     ayaya-1:
         container_name: ayaya-1
@@ -149,7 +171,3 @@ services:
 networks:
     ayaya-net:
         name: ayaya-net
-
-volumes:
-    caddy_data:
-    caddy_config:

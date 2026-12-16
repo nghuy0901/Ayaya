@@ -1,3 +1,0 @@
-dashboard.esquelotio.site {
-	reverse_proxy ayaya-dashboard:8000
-}

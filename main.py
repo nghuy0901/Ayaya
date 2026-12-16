@@ -64,7 +64,7 @@ class Translator(discord.app_commands.Translator):
 
         return None
 
-class Vocard(commands.Bot):
+class Ayaya(commands.Bot):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
@@ -142,7 +142,7 @@ class Vocard(commands.Bot):
         func.logger.info(f"Logging As {self.user}")
         func.logger.info(f"Bot ID: {self.user.id}")
         func.logger.info("------------------")
-        func.logger.info(f"Vocard Version: {update.__version__}")
+        func.logger.info(f"Ayaya Version: {update.__version__}")
         func.logger.info(f"Discord Version: {discord.__version__}")
         func.logger.info(f"Python Version: {sys.version}")
         func.logger.info("------------------")
@@ -211,7 +211,7 @@ if (LOG_FILE := LOG_SETTINGS.get("file", {})).get("enable", True):
     if not os.path.exists(log_path):
         os.makedirs(log_path)
 
-    file_handler = TimedRotatingFileHandler(filename=f'{log_path}/vocard.log', encoding="utf-8", backupCount=LOG_SETTINGS.get("max_history", 30), when="d")
+    file_handler = TimedRotatingFileHandler(filename=f'{log_path}/ayaya.log', encoding="utf-8", backupCount=LOG_SETTINGS.get("max_history", 30), when="d")
     file_handler.namer = lambda name: name.replace(".log", "") + ".log"
     file_handler.setFormatter(logging.Formatter('{asctime} [{levelname:<8}] {name}: {message}', '%Y-%m-%d %H:%M:%S', style='{'))
     logging.getLogger().addHandler(file_handler)
@@ -227,7 +227,7 @@ intents.members = bot_config.ipc_client.get("enable", False)
 intents.voice_states = True
 intents.presences = False
 
-bot = Vocard(
+bot = Ayaya(
     command_prefix=get_prefix,
     help_command=None,
     tree_cls=CommandCheck,

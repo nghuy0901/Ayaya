@@ -493,7 +493,7 @@ class NodePool:
             raise NodeCreationError(f"A node with identifier '{identifier}' already exists.")
         
         if not logger:
-            logger = logging.getLogger("vocard")
+            logger = logging.getLogger("ayaya")
             
         node = Node(
             pool=cls, bot=bot, host=host, port=port, password=password,

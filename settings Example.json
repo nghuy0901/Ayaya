@@ -32,7 +32,7 @@
         },
         "level": {
             "discord": "INFO",
-            "vocard": "INFO",
+            "ayaya": "INFO",
             "ipc_client": "INFO"
         },
         "max_history": 30

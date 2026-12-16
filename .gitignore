@@ -181,3 +181,4 @@ data/
 lavalink/plugins/
 __pycache__/
 backups/
+docs/

@@ -197,7 +197,7 @@ class Node:
             try:
                 msg = await self._websocket.receive()
 
-                if msg.type == aiohttp.WSMsgType.CLOSED:
+                if msg.type in (aiohttp.WSMsgType.CLOSE, aiohttp.WSMsgType.CLOSING, aiohttp.WSMsgType.CLOSED):
                     self._available = False
                     self._logger.warning(f"WebSocket closed for node [{self._identifier}]")
                     break
@@ -217,6 +217,18 @@ class Node:
                 self._logger.exception(f"Unexpected error: {e}")
                 self._available = False
                 break
+
+        # Every break above means the connection is gone, whatever the reason.
+        self._available = False
+        await asyncio.gather(*(
+            player.send_ws({
+                "op": "playerUpdate",
+                "lastUpdate": player._last_update,
+                "isConnected": False,
+                "lastPosition": player._last_position
+            })
+            for player in self.players.copy().values() if player.is_ipc_connected
+        ), return_exceptions=True)  # a dead dashboard must not stop the reconnect
 
         while not self._available:
             retry = backoff.delay()
@@ -331,6 +343,10 @@ class Node:
 
                     if player.is_paused:
                         await player.set_pause(True)
+                else:
+                    # A skip during the outage cleared the track, but the restarted node
+                    # has nothing to end, so no TrackEndEvent will advance the queue.
+                    await player.do_next()
             except:
                 await player.teardown()
             await asyncio.sleep(2)

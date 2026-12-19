@@ -446,7 +446,7 @@ class Player(VoiceProtocol):
         if self.is_ipc_connected:
             await self.send_ws({
                 "op": "trackUpdate", 
-                "currentQueuePosition": self.queue._position if track else self.queue._position + 1,
+                "currentQueuePosition": self.queue._position,
                 "trackId": track.track_id if track else None,
                 "isPaused": self._paused
             })

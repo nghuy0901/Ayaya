@@ -4,6 +4,8 @@ server: # REST and WS server
   http2:
     enabled: true # Whether to enable HTTP/2 support
 plugins:
+  soundy: # lavalink/soundy-plugin-2.0.0.jar, built from github.com/lpaiu-cs/soundy-plugin @ 5cf31d0
+    enabled: true
   youtube:
     enabled: true # Whether this source can be used.
     allowSearch: true # Whether "ytsearch:" and "ytmsearch:" can be used.
@@ -123,7 +125,7 @@ lavalink:
       # The default Youtube source is now deprecated and won't receive further updates. Please use https://github.com/lavalink-devs/youtube-source#plugin instead.
       youtube: false
       bandcamp: true
-      soundcloud: true
+      soundcloud: false # built-in source cannot play SoundCloud's AAC-only streams; the Soundy plugin replaces it
       twitch: true
       vimeo: true
       nico: true

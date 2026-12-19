@@ -21,6 +21,7 @@ services:
         volumes:
             - ./lavalink/application.yml:/opt/Lavalink/application.yml
             - ./lavalink/plugins:/opt/Lavalink/plugins
+            - ./lavalink/soundy-plugin-2.0.0.jar:/opt/Lavalink/plugins/soundy-plugin-2.0.0.jar:ro
         networks:
             - ayaya-net
         expose:

@@ -15,6 +15,7 @@ services:
         environment:
             - _JAVA_OPTIONS=-Xmx1G
             - SERVER_PORT=2333
+            - YOUTUBE_VR_REFRESH_TOKEN=${YOUTUBE_VR_REFRESH_TOKEN:-}
             # there is no point in changing the password here, since the container is available only in docker network
             - LAVALINK_SERVER_PASSWORD=youshallnotpass # Change password if needed (don't forget to change it in healthcheck below and settings.json)
         volumes:
